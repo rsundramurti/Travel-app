@@ -5660,6 +5660,10 @@ html:not(.unlocked) #gl-sync{display:none}
     var em=document.getElementById('gate-em'),pw=document.getElementById('gate-pw'),err=document.getElementById('gate-err'),go=document.getElementById('gate-go'),nw=document.getElementById('gate-new'),mode='in';
     function say(t,ok){err.textContent=t;err.hidden=!t;err.classList.toggle('ok',!!ok);if(!ok&&t){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}}
     var shared=(window.GL_CFG||{}).shared,rem=document.getElementById('gate-rem');
+    function netMsg(x){var m=(x&&x.message)||String(x||'');
+      if(!(x&&(x.name==='AuthRetryableFetchError'||x.status===0||x.status>=500))&&!/fetch|network|load failed|timed? ?out/i.test(m))return m;
+      if(navigator.onLine===false)return 'You’re offline. Connect to the internet and try again.';
+      return 'Can’t reach the board’s server. If this keeps happening, it has probably gone to sleep after a quiet week: open supabase.com/dashboard, pick the board’s project and press “Restore project”, then try again in a few minutes.'}
     document.getElementById('gate-eye').onclick=function(e){var s=pw.type==='password';pw.type=s?'text':'password';e.target.textContent=s?'Hide':'Show';pw.focus()};
     if(nw)nw.onclick=function(){mode=mode==='in'?'up':'in';go.textContent=mode==='in'?'Sign in':'Create account';
       nw.textContent=mode==='in'?'First time here? Create your account':'Already have an account? Sign in';pw.autocomplete=mode==='in'?'current-password':'new-password';say('')};
@@ -5668,10 +5672,10 @@ html:not(.unlocked) #gl-sync{display:none}
     f.addEventListener('submit',function(e){e.preventDefault();go.disabled=true;say('');
       var c={email:em.value.trim(),password:pw.value},p=mode==='in'?sb.auth.signInWithPassword(c):sb.auth.signUp(Object.assign(c,{options:{emailRedirectTo:location.href.split('#')[0]}}));
       p.then(function(r){go.disabled=false;
-        if(r.error){say(/invalid login/i.test(r.error.message)?(shared?'That’s not it. Try again.':'That email and password don’t match.'):r.error.message);return}
+        if(r.error){say(/invalid login/i.test(r.error.message)?(shared?'That’s not it. Try again.':'That email and password don’t match.'):netMsg(r.error));return}
         try{if(shared&&rem&&!rem.checked){localStorage.setItem('glForget','1');sessionStorage.setItem('glAlive','1')}else localStorage.removeItem('glForget')}catch(e){}
         if(mode==='up'&&!r.data.session){say('Nearly there: open the confirmation email we just sent, then sign in here.',true);nw.click();return}
-        pw.value=''},function(){go.disabled=false;say('Can’t reach the server. Check your connection.')})});
+        pw.value=''},function(x){go.disabled=false;say(netMsg(x))})});
     sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){var n=prompt('Choose a new password (6+ characters)');if(n)sb.auth.updateUser({password:n}).then(function(r){alert(r.error?r.error.message:'Password updated.')})}});
     if(!document.documentElement.classList.contains('unlocked'))setTimeout(function(){(shared?pw:em).focus()},60)}
 
