@@ -1152,8 +1152,8 @@ html:not(.unlocked) body{overflow:hidden}
   <div class="panel">
     <div class="form">
       <label for="f-dest">Meet at<select id="f-dest"></select></label>
-      <label for="f-out">Arrive on<input id="f-out" type="date" value="2027-02-13"></label>
-      <label for="f-ret">Leave on<input id="f-ret" type="date" value="2027-02-20"></label>
+      <label for="f-out">Arrive on<input id="f-out" type="date" value="2027-02-05"></label>
+      <label for="f-ret">Leave on<input id="f-ret" type="date" value="2027-02-12"></label>
       <label for="f-flex">Flexible by<select id="f-flex"><option value="0">Exact dates</option><option value="1">±1 day</option><option value="2">±2 days</option><option value="3" selected>±3 days</option></select></label>
       <label for="f-cabin">Cabin<select id="f-cabin"><option value="economy">Economy</option><option value="premium">Premium economy</option><option value="business">Business</option></select></label>
     </div>
@@ -1697,7 +1697,8 @@ GUIDES["Indonesia"]={w:[31,24,290,16,29,"Wet season in Bali, Java and Lombok: wa
   day:[35,75,190],fl:{id:[450,800],bd:[450,800],on:[350,600]},
   pressure:["low","Wet season is Bali's low season, apart from Chinese New Year week, so villas and resorts often discount."],
   book:"1–2 months ahead is usually fine. Check Shay's Indonesia visa first: her passport isn't visa-free there."};
-const GUIDE_ALIAS={"Kuala Lumpur":"Malaysia","Penang":"Malaysia","Langkawi":"Malaysia","Kota Kinabalu":"Malaysia","Bali":"Indonesia","Jakarta":"Indonesia","Yogyakarta":"Indonesia"};
+window.MYPH={"kl2": {"title": "Petronas Towers", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Petronas_Towers_at_night_from_Helipad.jpg/{W}px-Petronas_Towers_at_night_from_Helipad.jpg", "credit": "Slyronit", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_night_from_Helipad.jpg"}, "pangkor": {"title": "Pangkor Laut Resort", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Pangkor_Laut_Resort%2C_Malaysia.jpg/{W}px-Pangkor_Laut_Resort%2C_Malaysia.jpg", "credit": "Public domain", "lic": "", "page": "https://commons.wikimedia.org/wiki/File:Pangkor_Laut_Resort,_Malaysia.jpg"}, "tea": {"title": "Cameron Highlands tea estate", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4121.jpg/{W}px-Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4121.jpg", "credit": "Jakub Hałun", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cameron_Bharat_Tea_Plantation,_Cameron_Highlands,_Malaysia,_20250829_1535_4121.jpg"}, "skyway": {"title": "Awana Skyway, Genting", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/201906_Awana_Skyway_09.jpg/{W}px-201906_Awana_Skyway_09.jpg", "credit": "Jonashtand", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:201906_Awana_Skyway_09.jpg"}, "chinswee": {"title": "Chin Swee Caves Temple", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Genting-Highlands_Malaysia_Chin-Swee-Caves-Temple-02.jpg/{W}px-Genting-Highlands_Malaysia_Chin-Swee-Caves-Temple-02.jpg", "credit": "Cccefalon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Genting-Highlands_Malaysia_Chin-Swee-Caves-Temple-02.jpg"}};
+const GUIDE_ALIAS={"Pangkor Laut":"Malaysia","Cameron Highlands":"Malaysia","Genting Highlands":"Malaysia","Kuala Lumpur":"Malaysia","Penang":"Malaysia","Langkawi":"Malaysia","Kota Kinabalu":"Malaysia","Bali":"Indonesia","Jakarta":"Indonesia","Yogyakarta":"Indonesia"};
 const guideCache={}; // country -> guide from Claude (db)
 function guide(c){return GUIDES[c]||guideCache[c]||(GUIDE_ALIAS[c]&&GUIDES[GUIDE_ALIAS[c]])||null}
 function destList(){const s=[...stars];const extra=Object.keys(GUIDES).concat(Object.keys(guideCache)).filter(c=>!s.includes(c));return {short:s,other:[...new Set(extra)].sort(),all:data.countries.map(x=>x.c).filter(c=>!s.includes(c)&&!extra.includes(c)).sort()}}
@@ -2054,15 +2055,15 @@ document.getElementById("fl-form").addEventListener("submit",async e=>{e.prevent
   document.getElementById("fl-price").value="";document.getElementById("fl-air").value=""});
 
 /* ---------- Itinerary ---------- */
-const IT_DEFAULT={start:"2027-02-13",dest:"Malaysia",days:[
- {base:"Kuala Lumpur",items:[["","Both land at KLIA; KLIA Ekspres to KL Sentral (28 min), check in around Bukit Bintang",null],["19:30","Dinner on Jalan Alor food street",2]]},
- {base:"Kuala Lumpur",items:[["09:00","Petronas Twin Towers skybridge and deck (book a time slot)",1.5],["11:00","KLCC Park and Suria KLCC",1.5],["15:30","Merdeka Square, Sultan Abdul Samad Building and Central Market",2.5],["18:30","Ramadan bazaar in Kampung Baru, then the KLCC fountain show",2.5]]},
- {base:"Kuala Lumpur",items:[["07:30","Batu Caves before the heat and crowds (272 rainbow steps)",2.5],["11:30","Thean Hou Temple",1],["16:00","KL Forest Eco Park canopy walk and KL Tower",2],["20:00","Rooftop drinks with a Petronas view",2]]},
- {base:"Kuala Lumpur",items:[["08:00","Malacca day trip: bus from TBS (about 2 h)",2],["10:30","Malacca: Dutch Square, Christ Church and St Paul's Hill",2.5],["14:00","Jonker Street lunch (chicken rice balls, cendol) and the Malacca River cruise",3],["18:00","Back to Kuala Lumpur",2]]},
- {base:"Penang",items:[["09:00","ETS train KL Sentral → Butterworth (about 4 h, or a 1 h flight), ferry to George Town",4.5],["15:00","George Town street art and Khoo Kongsi clan house",3],["19:30","Hawker dinner at Gurney Drive or New Lane",2]]},
- {base:"Penang",items:[["08:30","Penang Hill funicular and The Habitat canopy walk",3],["13:00","Kek Lok Si Temple",1.5],["16:30","Batu Ferringhi beach for sunset",3]]},
- {base:"Kuala Lumpur",items:[["10:00","Train or flight back to Kuala Lumpur",4.5],["16:00","Petaling Street and Kwai Chai Hong",2],["20:00","Farewell dinner",2]]},
- {base:"Kuala Lumpur",items:[["","Ray flies home to Riyadh; Shay flies on to Doha (allow an hour to KLIA)",null]]}
+const IT_DEFAULT={start:"2027-02-05",dest:"Malaysia",days:[
+ {base:"Kuala Lumpur",items:[["","Arrive in Kuala Lumpur and check in",null],["16:00","Chill",null],["19:30","Dinner",2]]},
+ {base:"Pangkor Laut",items:[["10:00","Check out and drive to Pangkor Laut Resort (about 2.5 h to the Marina Island jetty, then the resort boat)",3],["15:00","Check in and settle into the resort",null],["19:30","Dinner at the resort",2]]},
+ {base:"Pangkor Laut",items:[["09:00","Resort day: beach and pool",null],["10:30","Kayaking",2],["15:00","Spa",2],["19:30","Dinner",2]]},
+ {base:"Cameron Highlands",items:[["10:00","Check out and drive to Cameron Highlands (about 3 h)",3],["14:00","Check in",null],["15:00","Flower garden, sheep sanctuary, Mossy Forest or a bee farm",3]]},
+ {base:"Genting Highlands",items:[["10:00","Check out and drive to Genting Highlands (about 4 h)",4],["15:00","Check in",null],["16:30","Awana Skyway cable car and Chin Swee Caves Temple",2.5]]},
+ {base:"Genting Highlands",items:[["10:00","Theme park (Genting SkyWorlds)",5],["17:00","Snow World",1.5]]},
+ {base:"Genting Highlands",items:[["10:00","Horse trail ride",1.5],["14:00","Japanese garden",1.5],["19:30","Dinner",2]]},
+ {base:"Kuala Lumpur",items:[["11:00","Check out and drive back to Kuala Lumpur (about 1 h)",1],["13:00","Lunch or dinner in KL and chill until it's time for the airport",null],["","Ray flies home to Riyadh; Shay flies on to Doha",null]]}
 ]};
 let itin=JSON.parse(JSON.stringify(IT_DEFAULT)),itTimer=null;
 function itDate(i){const d=new Date((itin.start||"2027-02-13")+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+i);return d}
@@ -2450,7 +2451,7 @@ document.getElementById("cp-file").addEventListener("change",async e=>{const f=e
   else{c={data:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)})}}
   covers.uploads=[...(covers.uploads||[]),c];covers[curHub]=c;coversSave();renderCover(curHub);renderPicker()}
  catch(err){st.textContent=({too_large:"That photo is too big.",quota_or_state:"The board's photo storage is full.",rate_limited:"Too many uploads; try again in a minute."}[err&&err.code]||"That photo couldn't be added. Try a JPG or PNG.")}});
-const FLAGS={"Kuala Lumpur":"🇲🇾","Penang":"🇲🇾","Langkawi":"🇲🇾","Kota Kinabalu":"🇲🇾","Bali":"🇮🇩","Jakarta":"🇮🇩","Yogyakarta":"🇮🇩","Vietnam":"🇻🇳","Hanoi":"🇻🇳","Thailand":"🇹🇭","Sri Lanka":"🇱🇰","Maldives":"🇲🇻","Philippines":"🇵🇭","Malaysia":"🇲🇾","Indonesia":"🇮🇩","Nepal":"🇳🇵","Cambodia":"🇰🇭","Singapore":"🇸🇬","Japan":"🇯🇵","Saudi Arabia":"🇸🇦","Qatar":"🇶🇦","United Arab Emirates":"🇦🇪","Oman":"🇴🇲","Turkey":"🇹🇷","Laos":"🇱🇦","Bhutan":"🇧🇹","Mauritius":"🇲🇺","Seychelles":"🇸🇨"};
+const FLAGS={"Pangkor Laut":"🇲🇾","Cameron Highlands":"🇲🇾","Genting Highlands":"🇲🇾","Kuala Lumpur":"🇲🇾","Penang":"🇲🇾","Langkawi":"🇲🇾","Kota Kinabalu":"🇲🇾","Bali":"🇮🇩","Jakarta":"🇮🇩","Yogyakarta":"🇮🇩","Vietnam":"🇻🇳","Hanoi":"🇻🇳","Thailand":"🇹🇭","Sri Lanka":"🇱🇰","Maldives":"🇲🇻","Philippines":"🇵🇭","Malaysia":"🇲🇾","Indonesia":"🇮🇩","Nepal":"🇳🇵","Cambodia":"🇰🇭","Singapore":"🇸🇬","Japan":"🇯🇵","Saudi Arabia":"🇸🇦","Qatar":"🇶🇦","United Arab Emirates":"🇦🇪","Oman":"🇴🇲","Turkey":"🇹🇷","Laos":"🇱🇦","Bhutan":"🇧🇹","Mauritius":"🇲🇺","Seychelles":"🇸🇨"};
 const DEST_SCENE={"Malaysia":"temple","Indonesia":"beach","Vietnam":"hanoi","Maldives":"beach","Philippines":"beach","Seychelles":"beach","Mauritius":"beach","Thailand":"temple","Sri Lanka":"temple","Cambodia":"temple","Nepal":"temple","Laos":"temple","Myanmar":"temple"};
 function renderWelcome(){
  const d=document.getElementById("wl-discover"),t=document.getElementById("wl-trip");
@@ -2484,16 +2485,19 @@ const CLIM={ // monthly normals: high °C, low °C, rainy days, sea °C (null in
  kk:{city:"Kota Kinabalu",hi:[31,31,32,33,33,32,32,32,32,32,31,31],lo:[23,23,24,24,24,24,24,24,24,24,23,23],rd:[12,7,7,8,14,15,14,14,17,19,19,16],sea:[27,27,28,29,30,30,29,29,29,29,28,28]},
  bali:{city:"Denpasar, Bali",hi:[31,31,31,32,31,30,29,30,30,31,32,31],lo:[24,24,24,24,24,23,23,23,23,24,24,24],rd:[17,16,13,7,6,5,4,3,4,7,10,15],sea:[29,29,29,29,28,27,27,26,27,28,29,29]},
  jakarta:{city:"Jakarta",hi:[30,30,31,32,32,32,32,33,33,33,32,31],lo:[25,25,25,26,26,25,25,25,25,25,25,25],rd:[19,17,14,11,9,7,5,4,5,8,12,15],sea:[29,29,29,30,30,29,29,29,29,29,29,29]},
+ pangkor:{city:"Pangkor (Lumut)",hi:[32,33,33,33,33,32,32,32,32,32,32,32],lo:[23,23,24,24,24,24,23,23,23,23,23,23],rd:[7,7,11,15,14,10,10,12,15,19,18,12],sea:[29,29,30,30,30,30,29,29,29,29,29,29]},
+ cameron:{city:"Tanah Rata, Cameron Highlands",hi:[22,23,24,24,24,23,23,23,23,23,22,22],lo:[14,14,15,15,16,15,15,15,15,15,15,15],rd:[12,10,17,22,20,12,12,15,19,24,25,19],sea:null},
+ genting:{city:"Genting Highlands",hi:[21,22,22,22,23,22,22,22,22,22,21,21],lo:[15,15,15,16,16,16,15,15,15,15,15,15],rd:[12,11,16,20,18,12,12,14,17,22,23,17],sea:null},
  yogya:{city:"Yogyakarta",hi:[31,31,31,32,31,31,31,31,32,32,31,31],lo:[23,23,23,23,23,22,21,21,22,23,23,23],rd:[20,18,17,12,7,4,3,2,3,8,15,19],sea:null}};
-const WX_GROUPS=[["🇲🇾 Malaysia",["Kuala Lumpur","Penang","Langkawi","Kota Kinabalu"]],["🇮🇩 Indonesia",["Bali","Jakarta","Yogyakarta"]]];
-const WX_NOTE={"Kuala Lumpur":"Hot and humid, about 33°C by day. Mornings are usually clear; short, heavy thunderstorms often roll in late in the afternoon, so plan outdoor sights early and carry an umbrella. Ramadan starts about 8 Feb.",
+const WX_GROUPS=[["🇲🇾 Our stops",["Kuala Lumpur","Pangkor Laut","Cameron Highlands","Genting Highlands"]],["🇲🇾 More of Malaysia",["Penang","Langkawi","Kota Kinabalu"]],["🇮🇩 Indonesia",["Bali","Jakarta","Yogyakarta"]]];
+const WX_NOTE={"Pangkor Laut":"Dry season on the Perak coast: hot and sunny, calm sea for kayaking, with the odd afternoon shower.","Cameron Highlands":"Cool and fresh at about 1,500 m: around 23°C by day and 14°C at night, with afternoon showers. Bring a warm layer.","Genting Highlands":"Cool and often misty at about 1,800 m: around 22°C by day and 15°C at night. Bring a jacket; it can rain in the afternoon.","Kuala Lumpur":"Hot and humid, about 33°C by day. Mornings are usually clear; short, heavy thunderstorms often roll in late in the afternoon, so plan outdoor sights early and carry an umbrella. Ramadan starts about 8 Feb.",
  "Penang":"One of the driest months on the west coast: sunny and hot with the odd afternoon shower. Great for George Town walks, Penang Hill and Batu Ferringhi.",
  "Langkawi":"Peak dry season: sunny, calm and clear sea, the best time for island hopping, the cable car and beaches.",
  "Kota Kinabalu":"Malaysian Borneo at the end of the northeast monsoon: mostly dry and sunny, good for island trips off the coast; Mount Kinabalu is cooler and often cloudy.",
  "Bali":"Wet season: warm and humid with heavy downpours, usually in the afternoon or overnight. Mornings are often fine; south-coast seas can be rough for boat trips.",
  "Jakarta":"The peak of the rainy season, and usually the wettest month: frequent heavy rain and occasional flooding.",
  "Yogyakarta":"Rainy season: hot mornings and afternoon thunderstorms. See Borobudur and Prambanan at sunrise, before the rain."};
-const CLIM_FOR={"Kuala Lumpur":"kl","Malaysia":"kl","Penang":"penang","Langkawi":"langkawi","Kota Kinabalu":"kk","Bali":"bali","Indonesia":"bali","Jakarta":"jakarta","Yogyakarta":"yogya","Hanoi":"hanoi","Vietnam":"hanoi","Maldives":"male","Sri Lanka":"colombo","Thailand":"bangkok","Philippines":"manila"};
+const CLIM_FOR={"Pangkor Laut":"pangkor","Cameron Highlands":"cameron","Genting Highlands":"genting","Kuala Lumpur":"kl","Malaysia":"kl","Penang":"penang","Langkawi":"langkawi","Kota Kinabalu":"kk","Bali":"bali","Indonesia":"bali","Jakarta":"jakarta","Yogyakarta":"yogya","Hanoi":"hanoi","Vietnam":"hanoi","Maldives":"male","Sri Lanka":"colombo","Thailand":"bangkok","Philippines":"manila"};
 let climCache={};
 function climOf(c){return CLIM[CLIM_FOR[c]]||climCache[c]||null}
 function tripRange(){const s=itDate(0),e=itDate(itin.days.length-1);return [s,e]}
@@ -2563,7 +2567,7 @@ const ALLACTS={"Hanoi":{"In the city":[["Old Quarter street food walk","Pho, bun
  "Tours and experiences":[["Overnight Ha Long or Lan Ha Bay cruise","Cabin cruise with kayaking, caves and a sunrise tai chi session.","1–2 nights","US$150–300 each"],["Kayaking in Lan Ha Bay","Paddle through lagoons and under limestone arches near Cat Ba.","Half day","US$20–40"],["Vespa street food night tour","Ride pillion between food stops across the city.","3–4 h","US$45–70"],["Thang Long water puppet show","Traditional puppetry on water with live music.","50 min","about US$8"],["Lune show at the Opera House","Bamboo acrobatics and contemporary circus.","1 h","US$40–70"],["Red River countryside jeep tour","Old army jeep through banana islands and riverside villages.","Half day","US$40–60"],["Ha Giang Loop","Famous motorbike loop through the far north's mountain passes (ride with an easy rider).","3–4 days","US$200–350"]],
  "Attractions":[["Temple of Literature","Vietnam's first university, from 1070.","1 h","about US$1.20"],["Ho Chi Minh Mausoleum and One Pillar Pagoda","Mornings only; usually closed Mondays and Fridays.","1–2 h","free"],["Imperial Citadel of Thang Long","UNESCO-listed royal citadel ruins and bunkers.","1–2 h","about US$1.20"],["Vietnam Museum of Ethnology","Stilt houses and tribal culture; closed Mondays.","2 h","about US$1.60"],["Hoa Lo Prison","Colonial prison museum, the 'Hanoi Hilton'.","1 h","about US$2"],["Long Bien Bridge","1902 steel bridge; walk it at sunset.","45 min","free"],["St Joseph's Cathedral","Neo-gothic cathedral with cafés around it.","20 min","free"],["Vietnamese Women's Museum","Excellent, well-labelled museum near the lake.","1–2 h","about US$1.60"]]}};
 ALLACTS["Kuala Lumpur"]={"In the city":[["Jalan Alor food street","Satay, char kway teow, grilled fish and durian; busiest after dark.","Evening","US$10–20 for two"],["Petaling Street and Kwai Chai Hong","Chinatown market, old shophouses and a restored mural lane.","2 h","free"],["Central Market (Pasar Seni)","Art deco hall full of batik, crafts and souvenirs.","1 h","free"],["Bukit Bintang and Pavilion","KL's shopping strip: big malls, massages and street food.","Half day","free"],["Ramadan bazaar, Kampung Baru","From about 8 Feb: evening stalls for the breaking of the fast, in a Malay village under the towers.","Evening","US$5–15"],["KLCC Park and fountain show","Park under the Petronas Towers; the lake fountain show runs in the evenings.","1–2 h","free"],["Rooftop bars","Heli Lounge, Marini's on 57 or Troika Sky Dining for the tower view.","Evening","US$15–30 a drink"],["Brickfields (Little India)","Banana-leaf curries, flower garlands and sari shops.","2 h","free"]],
- "Day trips":[["Malacca old town","UNESCO port town: Dutch Square, St Paul's Hill, Jonker Street and a river cruise.","Full day","US$15–40"],["Putrajaya","Pink Putra Mosque, grand boulevards and a lake cruise.","Half day","US$20–40"],["Genting Highlands","Cool hill resort by cable car; casinos, outlets and theme park.","Full day","US$20–60"],["Kuala Selangor fireflies","Evening boat among fireflies, plus silver leaf monkeys at Bukit Melawati.","Half day","US$40–70"],["Cameron Highlands","Tea estates, strawberry farms and mossy forest, 3.5 h north; better as an overnight.","1–2 days","US$80–150"],["Penang (George Town)","Street art, clan houses and Malaysia's best hawker food; 1 h flight or 4 h train.","2–3 days","US$100–250"],["Sekinchan paddy fields","Rice fields, a wishing tree and seafood lunch on the coast.","Full day","US$40–60"]],
+ "Day trips":[["Malacca old town","UNESCO port town: Dutch Square, St Paul's Hill, Jonker Street and a river cruise.","Full day","US$15–40"],["Putrajaya","Pink Putra Mosque, grand boulevards and a lake cruise.","Half day","US$20–40"],["Genting Highlands","Cool hill resort by cable car; casinos, outlets and theme park.","Full day","US$20–60"],["Kuala Selangor fireflies","Evening boat among fireflies, plus silver leaf monkeys at Bukit Melawati.","Half day","US$40–70"],["Cameron Highlands","Tea estates, strawberry farms and mossy forest, 3.5 h north; better as an overnight.","1–2 days","US$80–150"],["Penang (George Town)","Street art, clan houses and Malaysia's best hawker food; 1 h flight or 4 h train.","2–3 days","US$100–250"],["Sekinchan paddy fields","Rice fields, a wishing tree and seafood lunch on the coast.","Full day","US$40–60"],["Pangkor Laut Resort","Private-island resort off the Perak coast: rainforest, Emerald Bay beach and spa villas over the water.","2–3 days","about US$300–600 a night"]],
  "Tours and experiences":[["Street food night tour","Guided tasting walk around Bukit Bintang and Chinatown.","3–4 h","US$45–70"],["Malaysian cooking class","Market visit, then nasi lemak, rendang and kuih at LaZat.","4 h","US$50–70"],["Batik painting workshop","Paint your own batik at Central Market.","1–2 h","US$10–20"],["Royal Selangor pewter visitor centre","See pewter being made and try the workshop.","1–2 h","free–US$20"],["KL hop-on hop-off bus","Easy loop past the main sights.","Full day","about US$15"],["Spa or reflexology in Bukit Bintang","Foot reflexology on Changkat or a full spa afternoon.","1–2 h","US$15–80"]],
  "Attractions":[["Petronas Twin Towers","Skybridge and 86th-floor deck; book a time slot. Closed on Mondays.","1–1.5 h","about US$25"],["Batu Caves","Hindu cave temple up 272 rainbow steps; cover shoulders and knees.","2 h","free"],["KL Forest Eco Park and KL Tower","Rainforest canopy walk, then the sky deck.","2 h","US$5–25"],["Merdeka Square","Where independence was declared, with the Sultan Abdul Samad Building.","45 min","free"],["Islamic Arts Museum","Beautiful domes, textiles and manuscripts.","1–2 h","about US$5"],["National Mosque (Masjid Negara)","Modern mosque; visitors outside prayer times, robes provided.","30 min","free"],["Thean Hou Temple","Six-tiered Chinese temple with city views.","1 h","free"],["KL Bird Park","Huge walk-in aviary in the Perdana Botanical Gardens.","2 h","about US$15"]]};
 let allActsCache={},actCat="All";
@@ -2602,9 +2606,9 @@ function renderTravel(){const g=id=>document.getElementById(id).value;const D=g(
 function renderUpd(){const box=document.getElementById("upd-box");if(!box)return;const ch=(data&&data.changes)||[];const ul=document.getElementById("upd-list");ul.replaceChildren();ch.forEach(c=>ul.append(el("li",null,c)));
  const st=document.getElementById("update-status");if(!ch.length&&st.hidden){box.hidden=true;return}box.hidden=false;document.getElementById("upd-sum").textContent=ch.length?"What changed in the last update ("+ch.length+")":"Update status"}
 /* ---------- Readiness checklist ---------- */
-const CK_DEFAULT=[["Documents","Both passports valid until at least August 2027"],["Documents","Shay's Malaysia eVisa approved (apply 14+ days ahead, about RM 125)"],["Documents","Malaysia Digital Arrival Card (MDAC) for both, within 3 days before landing"],["Documents","Travel insurance for both"],["Documents","Shay's Qatar ID valid for the return"],["Documents","Hotel and flight confirmations saved offline"],
- ["Bookings","Ray's flights (Riyadh ⇄ Kuala Lumpur)"],["Bookings","Shay's flight Sydney → Kuala Lumpur"],["Bookings","Shay's flight Kuala Lumpur → Doha"],["Bookings","Hotel in Kuala Lumpur"],["Bookings","Hotel in Penang"],["Bookings","KL ⇄ Penang train or flights"],["Bookings","Petronas Twin Towers skybridge tickets"],
- ["Packing","Light, breathable clothes (about 33°C and humid)"],["Packing","Compact umbrella for afternoon storms"],["Packing","Comfortable walking shoes"],["Packing","Plug adapter (Malaysia uses type G, the UK-style plug)"],["Packing","Power bank"],["Packing","Some ringgit; cards work almost everywhere"],["Packing","Touch 'n Go card for trains"],["Packing","Modest clothes for mosques and Batu Caves"],["Packing","Basic medicine kit and mosquito repellent"]].map(([g,t])=>({g,t,done:false}));
+const CK_DEFAULT=[["Documents","Both passports valid until at least August 2027"],["Documents","Shay's Malaysia eVisa approved (apply 14+ days ahead, about RM 125)"],["Documents","Malaysia Digital Arrival Card (MDAC) for both, within 3 days before landing"],["Documents","Driving licence plus an international driving permit for the rental car"],["Documents","Travel insurance for both"],["Documents","Shay's Qatar ID valid for the return"],["Documents","Hotel and flight confirmations saved offline"],
+ ["Bookings","Ray's flights (Riyadh ⇄ Kuala Lumpur)"],["Bookings","Shay's flight Sydney → Kuala Lumpur"],["Bookings","Shay's flight Kuala Lumpur → Doha"],["Bookings","Hotel in Kuala Lumpur (5–6 Feb)"],["Bookings","Pangkor Laut Resort (6–8 Feb)"],["Bookings","Hotel in Cameron Highlands (8–9 Feb)"],["Bookings","Hotel in Genting Highlands (9–12 Feb)"],["Bookings","Rental car (6–12 Feb)"],["Bookings","Genting theme park and Snow World tickets"],
+ ["Packing","Light, breathable clothes (about 33°C and humid in KL and Pangkor)"],["Packing","Warm layer for Cameron and Genting (about 15°C at night)"],["Packing","Compact umbrella for afternoon storms"],["Packing","Swimwear and reef-safe sunscreen"],["Packing","Comfortable walking shoes"],["Packing","Plug adapter (Malaysia uses type G, the UK-style plug)"],["Packing","Power bank"],["Packing","Phone mount for the car"],["Packing","Some ringgit; cards work almost everywhere"],["Packing","Touch 'n Go card for tolls and parking"],["Packing","Modest clothes for temples"],["Packing","Basic medicine kit and mosquito repellent"]].map(([g,t])=>({g,t,done:false}));
 let checklist=JSON.parse(JSON.stringify(CK_DEFAULT));
 function readiness(){const gs={};checklist.forEach(x=>{gs[x.g]=gs[x.g]||[0,0];gs[x.g][1]++;if(x.done)gs[x.g][0]++});const tot=checklist.length,done=checklist.filter(x=>x.done).length;
   const bk=checklist.filter(x=>x.g==="Bookings"&&/flight/i.test(x.t));return {pct:tot?Math.round(done/tot*100):0,groups:Object.entries(gs).map(([k,[d,t]])=>[k,d,t]),booked:bk.length&&bk.every(x=>x.done)}}
@@ -2831,7 +2835,7 @@ const PIN_LL={"Old Quarter street food walk":[21.0340,105.8500],"Hoan Kiem Lake 
  "Overnight Ha Long or Lan Ha Bay cruise":[20.8300,107.0800],"Kayaking in Lan Ha Bay":[20.7270,107.0480],"Vespa street food night tour":[21.0318,105.8458],"Thang Long water puppet show":[21.0318,105.8536],"Lune show at the Opera House":[21.0245,105.8575],"Red River countryside jeep tour":[21.0530,105.8700],"Ha Giang Loop":[22.8233,104.9836],
  "Temple of Literature":[21.0277,105.8355],"Ho Chi Minh Mausoleum and One Pillar Pagoda":[21.0368,105.8346],"Imperial Citadel of Thang Long":[21.0353,105.8403],"Vietnam Museum of Ethnology":[21.0404,105.7985],"Hoa Lo Prison":[21.0253,105.8466],"Long Bien Bridge":[21.0430,105.8590],"St Joseph's Cathedral":[21.0287,105.8489],"Vietnamese Women's Museum":[21.0246,105.8536]};
 Object.assign(PIN_LL,{"Jalan Alor food street":[3.1456,101.7087],"Petaling Street and Kwai Chai Hong":[3.1435,101.6976],"Central Market (Pasar Seni)":[3.1456,101.6955],"Bukit Bintang and Pavilion":[3.1490,101.7134],"Ramadan bazaar, Kampung Baru":[3.1650,101.7040],"KLCC Park and fountain show":[3.1550,101.7140],"Rooftop bars":[3.1500,101.7080],"Brickfields (Little India)":[3.1300,101.6850],
- "Malacca old town":[2.1940,102.2490],"Putrajaya":[2.9360,101.6900],"Genting Highlands":[3.4230,101.7930],"Kuala Selangor fireflies":[3.3500,101.2490],"Cameron Highlands":[4.4700,101.3800],"Penang (George Town)":[5.4141,100.3288],"Sekinchan paddy fields":[3.5050,101.1060],
+ "Malacca old town":[2.1940,102.2490],"Putrajaya":[2.9360,101.6900],"Genting Highlands":[3.4230,101.7930],"Kuala Selangor fireflies":[3.3500,101.2490],"Cameron Highlands":[4.4700,101.3800],"Penang (George Town)":[5.4141,100.3288],"Sekinchan paddy fields":[3.5050,101.1060],"Pangkor Laut Resort":[4.1960,100.5500],
  "Street food night tour":[3.1470,101.7100],"Malaysian cooking class":[3.1394,101.6283],"Batik painting workshop":[3.1452,101.6958],"Royal Selangor pewter visitor centre":[3.2010,101.7330],"KL hop-on hop-off bus":[3.1480,101.7120],"Spa or reflexology in Bukit Bintang":[3.1475,101.7095],
  "Petronas Twin Towers":[3.1579,101.7116],"Batu Caves":[3.2379,101.6840],"KL Forest Eco Park and KL Tower":[3.1528,101.7038],"Merdeka Square":[3.1478,101.6937],"Islamic Arts Museum":[3.1420,101.6900],"National Mosque (Masjid Negara)":[3.1418,101.6918],"Thean Hou Temple":[3.1217,101.6866],"KL Bird Park":[3.1430,101.6880]});
 let mpState={scale:"centre",cats:new Set(Object.keys(MP_CATS)),sel:null,busy:false,err:""};const pinCache={};
@@ -2972,9 +2976,9 @@ if(glH()==="#home"||glH()==="#map"||glH()==="#plan")window.onView(glH().slice(1)
     return '<div class="ga v-'+v+(ph?' has-ph':'')+'">'+(ph?phImg(ph,1280)+credit(ph):'')+'<span class="orb o1"></span><span class="ring"></span><span class="orb o2"></span><span class="pane p1"></span><span class="pane p2"></span>'+
       (title?'<div class="lbl"><small>'+sub+'</small><b>'+title+'</b>'+(chips?'<div class="chips">'+chips.map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div>':'')+'</div>':'')+'</div>';
   }
-  var HEAD={welcome:['Kuala Lumpur, together','13 – 20 Feb 2027',['Riyadh ✈','Sydney ✈']],
+  var HEAD={welcome:['Kuala Lumpur, together','5 – 12 Feb 2027',['Riyadh ✈','Sydney ✈']],
     discover:['Where should we meet?','The shortlist',['Vietnam','Thailand','Sri Lanka','Maldives','Philippines']],
-    trip:['Kuala Lumpur, Malaysia','Feb 13 – 20 · 7 nights',['Flights','Hotels','Itinerary','Budget']]};
+    trip:['Kuala Lumpur, Malaysia','Feb 5 – 12 · 7 nights',['Flights','Hotels','Itinerary','Budget']]};
   function hubOf(h){return (!h||h==='welcome')?'welcome':(['discover','visas','travel','weather','activities','prices'].indexOf(h)>=0?'discover':'trip');}
   var cur=hubOf((glH()||'').slice(1));
   window.addEventListener('hashchange',function(){var n=hubOf((glH()||'').slice(1));if(n!==cur){cur=n;var ca=document.getElementById('cover-art');if(ca)ca.innerHTML='';paint();}});
@@ -6117,7 +6121,7 @@ html:not(.unlocked) #gl-sync{display:none}
         decision={dest:'Malaysia',at:now};curDest='Malaysia';try{localStorage.setItem('meetup-decision',JSON.stringify(decision))}catch(e){}
         if(covers&&covers.trip&&covers.trip.preset==='cat-hanoi'){covers.trip={preset:'cat-golden'};try{coversSave()}catch(e){}}}
       if(it&&Array.isArray(it.days)&&(VN.test(it.dest||'Hanoi'))&&old(it)){D.doc('board/itinerary-hanoi').set(it);
-        var ni={start:it.start||IT_DEFAULT.start,days:JSON.parse(JSON.stringify(IT_DEFAULT.days)),dest:'Malaysia',at:now};D.doc('board/itinerary').set(ni);itin={start:ni.start,days:ni.days,dest:'Malaysia'}}
+        var ni={start:IT_DEFAULT.start,days:JSON.parse(JSON.stringify(IT_DEFAULT.days)),dest:'Malaysia',at:now};D.doc('board/itinerary').set(ni);itin={start:ni.start,days:ni.days,dest:'Malaysia'}}
       if(ck&&Array.isArray(ck.items)&&ck.items.some(function(x){return VN.test(x.t||'')})&&old(ck)){D.doc('board/checklist-hanoi').set(ck);
         var done={};ck.items.forEach(function(x){if(x.done)done[x.t]=1});
         var items=CK_DEFAULT.map(function(x){return {g:x.g,t:x.t,done:!!done[x.t]}});
@@ -6129,6 +6133,29 @@ html:not(.unlocked) #gl-sync{display:none}
         var rows=st.rows.map(function(x){return {id:x.id,label:VN.test(x.label||'')?'Kuala Lumpur':x.label,from:x.from,to:x.to,pick:null}});D.doc('board/stays').set({rows:rows,stays:[],at:now})}
       try{renderX()}catch(e){}try{renderCover(curHub)}catch(e){}
     }).catch(function(e){console.warn('KL move',e)})})})();
+</script><script id="kl-plan2">
+/* 15 Dec 2026: Ray's own plan, 5–12 Feb (KL → Pangkor Laut → Cameron Highlands → Genting → KL).
+   Runs once (board/kl-plan2). Replaces the itinerary saved before Ray sent his plan; old copies kept as board/<name>-kl1. */
+(function(){
+  var CUT='2026-12-15T07:50';var OLD_CK=["Both passports valid until at least August 2027", "Shay's Malaysia eVisa approved (apply 14+ days ahead, about RM 125)", "Malaysia Digital Arrival Card (MDAC) for both, within 3 days before landing", "Travel insurance for both", "Shay's Qatar ID valid for the return", "Hotel and flight confirmations saved offline", "Ray's flights (Riyadh ⇄ Kuala Lumpur)", "Shay's flight Sydney → Kuala Lumpur", "Shay's flight Kuala Lumpur → Doha", "Hotel in Kuala Lumpur", "Hotel in Penang", "KL ⇄ Penang train or flights", "Petronas Twin Towers skybridge tickets", "Light, breathable clothes (about 33°C and humid)", "Compact umbrella for afternoon storms", "Comfortable walking shoes", "Plug adapter (Malaysia uses type G, the UK-style plug)", "Power bank", "Some ringgit; cards work almost everywhere", "Touch 'n Go card for trains", "Modest clothes for mosques and Batu Caves", "Basic medicine kit and mosquito repellent"];
+  function old(v){return !v||!v.at||String(v.at)<CUT}
+  if(!window.claude||!claude.use)return;
+  claude.use('db').then(function(D){if(!D)return;setTimeout(function(){var now=new Date().toISOString();
+    function get(p){return D.doc(p).get().then(function(s){return s&&s.exists?s.data():null})}
+    Promise.all(['board/kl-plan2','board/itinerary','board/checklist','board/stays','board/budget'].map(get)).then(function(r){
+      if(r[0])return;var it=r[1],ck=r[2],st=r[3],bu=r[4];if(!it&&!ck)return;
+      D.doc('board/kl-plan2').set({at:now,note:"Ray's 5–12 Feb plan; previous docs kept as board/*-kl1"});
+      if(!it||old(it)){if(it)D.doc('board/itinerary-kl1').set(it);var ni={start:IT_DEFAULT.start,days:JSON.parse(JSON.stringify(IT_DEFAULT.days)),dest:'Malaysia',at:now};D.doc('board/itinerary').set(ni);itin={start:ni.start,days:ni.days,dest:'Malaysia'}}
+      if(ck&&Array.isArray(ck.items)&&old(ck)){D.doc('board/checklist-kl1').set(ck);var done={};ck.items.forEach(function(x){if(x.done)done[x.t]=1});
+        var items=CK_DEFAULT.map(function(x){return {g:x.g,t:x.t,done:!!done[x.t]}});
+        ck.items.forEach(function(x){if(OLD_CK.indexOf(x.t)<0&&!/vietnam|hanoi|penang|petronas/i.test(x.t||'')&&!items.some(function(y){return y.t===x.t}))items.push(x)});
+        D.doc('board/checklist').set({items:items,at:now});checklist=items}
+      if(st&&Array.isArray(st.rows)&&!(st.stays||[]).length){D.doc('board/stays-kl1').set(st);
+        D.doc('board/stays').set({rows:[['Kuala Lumpur','2027-02-05','2027-02-06'],['Pangkor Laut Resort','2027-02-06','2027-02-08'],['Cameron Highlands','2027-02-08','2027-02-09'],['Genting Highlands','2027-02-09','2027-02-12']].map(function(x,i){return {id:'p2r'+i,label:x[0],from:x[1],to:x[2],pick:null}}),stays:[],at:now})}
+      if(bu&&Array.isArray(bu.items)&&bu.items.some(function(x){return x.from==='2027-02-13'||x.to==='2027-02-20'})){D.doc('board/budget-kl1').set(bu);var nb=JSON.parse(JSON.stringify(bu));
+        nb.items.forEach(function(x){if(x.from==='2027-02-13')x.from='2027-02-05';if(x.to==='2027-02-20')x.to='2027-02-12';if(x.cat==='st'&&x.rate>0&&x.from&&x.to)x.est=x.rate*Math.round((new Date(x.to)-new Date(x.from))/864e5)});nb.at=now;D.doc('board/budget').set(nb)}
+      try{renderX()}catch(e){}try{renderCover(curHub)}catch(e){}
+    }).catch(function(e){console.warn('KL plan2',e)})},1200)})})();
 </script><style id="pm-css">.px{--pa:#e0604f;--pb:#4f86e0;--ix-sea:color-mix(in srgb,var(--accent) 26%,var(--bg));--ix-land:var(--bg);--ix-land2:color-mix(in srgb,var(--bg) 70%,var(--accent-soft));--ix-edge:color-mix(in srgb,var(--ink) 25%,transparent);display:grid;gap:16px;min-width:0}
 .px *{box-sizing:border-box}
 .px .panel{border-radius:22px;min-width:0}
@@ -6322,6 +6349,18 @@ html.sx-lock,html.sx-lock body{overflow:hidden}
 .px .sx-what:focus,.px .sx-when input:focus,#bx .bx-form input:focus,#bx .bx-form select:focus{outline:2px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:0}
 #view-plan.ix-viewing #it-bar{display:none!important}
 html #sx .sx-amt input,html #sx-sheet .sx-amt input,html #sx .sx-amt select,html #sx-sheet .sx-amt select{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* list-style day cards with photos (Malaysia plan) */
+#ix .ix-days{grid-template-columns:1fr}
+.ix-day .ix-body{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+#ix .ix-day.has-ph{display:flex!important;flex-direction:row;padding:0;gap:0}
+.ix-day.has-ph .ix-body{padding:18px 20px 14px 22px}
+.ix-day.has-ph::before{z-index:2}
+.ix-ph{position:relative;margin:0;flex:0 0 300px;min-height:220px;overflow:hidden;background:linear-gradient(135deg,var(--c),var(--c2))}
+.ix-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ix-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 6px;font-size:.62rem;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.ix-ph figcaption a{color:#fff!important;text-decoration:none;opacity:.9}
+@media (max-width:700px){#ix .ix-day.has-ph{flex-direction:column}.ix-ph{flex:0 0 auto;height:180px;min-height:0}.ix-day.has-ph .ix-body{padding:14px 16px 12px 18px}}
 </style><script id="pm-js">/* Budget (category cards), Spending (day-by-day log) and Itinerary (where-we-are calendar + map).
    Data:
    - db doc board/budget  {v:2, items:[{id,cat:'fl'|'st'|'fd'|'sh'|'ac',name,note,who:'a'|'b'|'both',est,act,from,to,rate,perDay,days}], lines:[compat totals], dest,nights,tier,cur,at}
@@ -6570,11 +6609,12 @@ html #sx .sx-amt input,html #sx-sheet .sx-amt input,html #sx .sx-amt select,html
     {k:'perfume',n:'Perfume Pagoda',re:/perfume pagoda|huong pagoda/i,ll:[20.62,105.75],c:'#b0559a'},
     {k:'duonglam',n:'Duong Lam',re:/duong lam/i,ll:[21.16,105.48],c:'#7d6b4a'},
     {k:'hanoi',n:'Hanoi',city:1,re:/ha ?noi|old quarter|hoan kiem|west lake/i,ll:[21.03,105.85],c:'#7a5af0'},
+    {k:'pangkor',n:'Pangkor Laut',re:/pangkor/i,ll:[4.20,100.55],c:'#0e8fa8'},
     {k:'malacca',n:'Malacca',re:/malacca|melaka|jonker/i,ll:[2.19,102.25],c:'#d0612f'},
     {k:'penang',n:'Penang',re:/penang|george ?town|batu ferringhi|kek lok si/i,ll:[5.41,100.33],c:'#1d8fd0'},
     {k:'langkawi',n:'Langkawi',re:/langkawi/i,ll:[6.35,99.8],c:'#169c9c'},
-    {k:'cameron',n:'Cameron Highlands',re:/cameron/i,ll:[4.47,101.38],c:'#2e9e6b'},
-    {k:'genting',n:'Genting Highlands',re:/genting/i,ll:[3.42,101.79],c:'#8a9a2a'},
+    {k:'cameron',n:'Cameron Highlands',re:/cameron|mossy forest|brinchang|tanah rata/i,ll:[4.47,101.38],c:'#2e9e6b'},
+    {k:'genting',n:'Genting Highlands',re:/genting|awana|chin swee|skyworlds/i,ll:[3.42,101.79],c:'#8a9a2a'},
     {k:'putrajaya',n:'Putrajaya',re:/putrajaya/i,ll:[2.94,101.69],c:'#b0559a'},
     {k:'selangor',n:'Kuala Selangor',re:/kuala selangor|firefl/i,ll:[3.35,101.25],c:'#7d6b4a'},
     {k:'kl',n:'Kuala Lumpur',city:1,re:/kuala lumpur|\bkl\b|bukit bintang|klcc/i,ll:[3.14,101.69],c:'#7a5af0'}];
@@ -6585,13 +6625,13 @@ html #sx .sx-amt input,html #sx-sheet .sx-amt input,html #sx .sx-amt select,html
   function itPlaces(){var out=[],prev=null;
     itin.days.forEach(function(d,i){var B0=baseOf(d)||prev,txt=d.items.map(function(x){return x[1]}).join(' · '),list=[];
       var trip=null;PL.forEach(function(p){if(!trip&&p!==B0&&!p.city&&p.re.test(txt))trip=p});
-      if(prev&&B0&&prev!==B0&&(prev.re&&prev.re.test(txt)||/\bback\b|return/i.test(txt)||/cruise/i.test(txt)&&/lan ha|ha ?long/i.test(prev.n)))list=[prev,B0];
+      if(prev&&B0&&prev!==B0&&(prev.re&&prev.re.test(txt)||/\bback\b|return|\bdrive\b|check.?out|transfer/i.test(txt)||/cruise/i.test(txt)&&/lan ha|ha ?long/i.test(prev.n)))list=[prev,B0];
       else if(trip&&B0&&trip!==B0&&!(prev&&prev!==B0))list=[trip];
       else if(B0)list=[B0];
       var fly=i===0&&/arriv|land|fly in/i.test(txt)?'in':(i===itin.days.length-1&&/fl(y|ies) (home|on|out)|depart/i.test(txt)?'out':null);
       out.push({list:list,sleep:i===itin.days.length-1&&fly==='out'?null:B0,fly:fly});prev=B0});return out}
   var mode='view';try{mode=localStorage.getItem('glItMode')||'view'}catch(e){}
-  function wxFor(i){try{var w=tripWx(decision.dest||itin.dest);var x=w&&w.days[i]&&w.days[i][1];if(x)return {t:Math.round(x.hi)+'° / '+Math.round(x.lo)+'°',ic:wxIcon(wxKind(x.p,x.hi),'xs')}}catch(e){}return null}
+  function wxFor(i){try{var b=(itin.days[i]||{}).base,cl=b&&typeof CLIM_FOR!=='undefined'&&CLIM_FOR[b]&&climOf(b);if(cl){var y=dayClim(cl,itDate(i));return {t:Math.round(y.hi)+'° / '+Math.round(y.lo)+'°',ic:wxIcon(wxKind(y.p,y.hi),'xs')}}}catch(e){}try{var w=tripWx(decision.dest||itin.dest);var x=w&&w.days[i]&&w.days[i][1];if(x)return {t:Math.round(x.hi)+'° / '+Math.round(x.lo)+'°',ic:wxIcon(wxKind(x.p,x.hi),'xs')}}catch(e){}return null}
   function calHTML(R){var days=tripISO();if(!days.length)return '';var first=new Date(days[0]+'T00:00:00Z'),last=new Date(days[days.length-1]+'T00:00:00Z'),idx={};days.forEach(function(d,i){idx[d]=i});
     var h='',m=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),1));
     while(m<=last){var y=m.getUTCFullYear(),mo=m.getUTCMonth(),dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate(),lead=(m.getUTCDay()+6)%7;
@@ -6616,13 +6656,22 @@ html #sx .sx-amt input,html #sx-sheet .sx-amt input,html #sx .sx-amt select,html
     var pins=pts.map(function(p,i){var q=xy[i];var right=q[0]<cx;return '<g><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(pr*2.1)+'" fill="'+p.c+'" opacity=".2"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+pr+'" fill="'+p.c+'" stroke="#fff" stroke-width="'+(pr/3)+'"/><text x="'+(q[0]+(right?1:-1)*pr*1.9)+'" y="'+(q[1]-pr*1.6)+'" text-anchor="'+(right?'start':'end')+'" class="ix-ml" style="font-size:'+fs+'px;stroke-width:'+(fs/3.5)+'px">'+esc(p.n)+'</text></g>'}).join('');
     var sub=pts.map(function(p){return p.n}).join(' · ');
     return '<div class="panel ix-mapc"><svg class="ix-map" viewBox="'+vb+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the places on this trip"><rect x="-500" y="-500" width="1500" height="2000" fill="var(--ix-sea)"/><path d="'+VNMAP.vn+'" fill="var(--ix-land)" stroke="var(--ix-edge)" stroke-width="'+(w/400).toFixed(2)+'"/>'+(VNMAP.nb?'<path d="'+VNMAP.nb+'" fill="var(--ix-land2)" stroke="var(--ix-edge)" stroke-width="'+(w/500).toFixed(2)+'"/>':'')+'<path d="'+route+'" fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="'+(w/260).toFixed(2)+'" stroke-dasharray="'+(w/110).toFixed(1)+' '+(w/110).toFixed(1)+'"/>'+pins+'</svg><div class="ix-mapcap"><b>Where we’ll be</b><span>'+esc(sub)+'</span></div></div>'}
-  function cardsHTML(R){var days=tripISO();return itin.days.map(function(d,i){var r=R[i],L=r.list,c1=L[0]?L[0].c:'var(--accent)',c2=L.length?L[L.length-1].c:c1,w=wxFor(i);
-    var items=d.items.slice().sort(function(a,b){return (a[0]||'00').localeCompare(b[0]||'00')}).map(function(it){return '<li><time>'+(it[0]?esc(fmtT(it[0])):(i===0?'Arrive':i===itin.days.length-1?'Depart':'Any time'))+'</time><span>'+esc(it[1])+'</span></li>'}).join('');
+  /* photos for the day cards (Wikimedia Commons; see MYPH for credits) */
+  var PHBY={kl:['kl2'],pangkor:['pangkor'],cameron:['tea'],genting:['skyway','chinswee']};
+  var PHKW=[[/mossy|moss forest/i,'mossy'],[/chin swee/i,'chinswee'],[/cable car|skyway/i,'skyway'],[/\btea\b|flower|sheep|bee farm/i,'tea'],[/kayak|spa\b|resort stuff|pool/i,'pangkorpool']];
+  function dayPhoto(d,r,used){var M=window.MYPH||{};if(!Object.keys(M).length)return null;var txt=d.items.map(function(x){return x[1]}).join(' ')+' '+(d.base||''),k=null;
+    var home=(r.sleep||r.list[r.list.length-1]||{}).k;if(r.fly==='out'||(r.list.length>1&&r.list[r.list.length-1].k==='kl'))home='kl';
+    for(var j=0;j<PHKW.length;j++)if(PHKW[j][0].test(txt)&&M[PHKW[j][1]]&&!used[PHKW[j][1]]&&(PHBY[home]||[]).indexOf(PHKW[j][1])>=0){k=PHKW[j][1];break}
+    if(!k){var L=PHBY[home]||[];for(var q=0;q<L.length;q++)if(M[L[q]]&&!used[L[q]]){k=L[q];break}if(!k&&L.length&&M[L[0]])k=L[0]}
+    if(!k)return null;used[k]=1;return M[k]}
+  function phHTML(x){return '<figure class="ix-ph"><img alt="'+esc(x.title||'')+'" loading="lazy" referrerpolicy="no-referrer" src="'+esc(x.src.replace('{W}','960'))+'" onerror="this.parentNode.remove()"><figcaption><a href="'+esc(x.page)+'" target="_blank" rel="noopener">'+esc(x.title||'')+' · © '+esc(x.credit||'Wikimedia Commons')+(x.lic?' · '+esc(x.lic):'')+'</a></figcaption></figure>'}
+  function cardsHTML(R){var days=tripISO(),used={};return itin.days.map(function(d,i){var r=R[i],L=r.list,c1=L[0]?L[0].c:'var(--accent)',c2=L.length?L[L.length-1].c:c1,w=wxFor(i),ph=dayPhoto(d,r,used);
+    var E=i===itin.days.length-1?'zz':'00',items=d.items.slice().sort(function(a,b){return (a[0]||E).localeCompare(b[0]||E)}).map(function(it){return '<li><time>'+(it[0]?esc(fmtT(it[0])):(i===0?'Arrive':i===itin.days.length-1?'Depart':'Any time'))+'</time><span>'+esc(it[1])+'</span></li>'}).join('');
     var ttl=d.title||(r.list.length>1?r.list[0].n+' → '+r.list[r.list.length-1].n:(r.list[0]&&r.sleep&&r.list[0]!==r.sleep?'Day trip to '+r.list[0].n:(d.items[0]?d.items[0][1].replace(/[;:].*$/,''):'Free day')));
-    return '<article class="panel ix-day" id="ix-d'+i+'" style="--c:'+c1+';--c2:'+c2+'"><header><div class="ix-dn"><span>Day '+(i+1)+'</span><b>'+esc(dlab(days[i],{weekday:'short',day:'numeric',month:'short'}))+'</b></div>'+
+    return '<article class="panel ix-day'+(ph?' has-ph':'')+'" id="ix-d'+i+'" style="--c:'+c1+';--c2:'+c2+'">'+(ph?phHTML(ph):'')+'<div class="ix-body"><header><div class="ix-dn"><span>Day '+(i+1)+'</span><b>'+esc(dlab(days[i],{weekday:'short',day:'numeric',month:'short'}))+'</b></div>'+
       '<div class="ix-where">'+L.map(function(p){return '<span class="ix-pill" style="--c:'+p.c+'">'+svg(P.pin,12)+esc(p.n)+'</span>'}).join('<span class="ix-arrow">→</span>')+'</div>'+(w?'<span class="ix-w">'+w.ic+' '+esc(w.t)+'</span>':'')+'</header>'+
       '<h3>'+esc(ttl)+'</h3>'+(items?'<ul>'+items+'</ul>':'<p class="ix-free">Nothing planned yet.</p>')+
-      '<footer>'+(r.sleep?svg(P.moon,13)+' Sleep in '+esc(d.base||r.sleep.n):(r.fly==='out'?svg(P.plane,13)+' Flights home':''))+'<button type="button" data-a="edit" data-i="'+i+'">'+svg(P.pen,13)+' Edit day</button></footer></article>'}).join('')}
+      '<footer>'+(r.sleep?svg(P.moon,13)+' Sleep in '+esc(d.base||r.sleep.n):(r.fly==='out'?svg(P.plane,13)+' Flights home':''))+'<button type="button" data-a="edit" data-i="'+i+'">'+svg(P.pen,13)+' Edit day</button></footer></div></article>'}).join('')}
   function renderI(){var view=document.getElementById('view-plan');if(!view)return;var wrap=view.querySelector('.wrap');var root=document.getElementById('ix');
     if(!root){root=document.createElement('div');root.id='ix';root.className='px';var anchor=wrap.querySelector('.itctl');wrap.insertBefore(root,anchor);
       var bar=document.createElement('div');bar.className='ix-mode';bar.id='ix-mode';bar.innerHTML='<div class="ix-seg" role="tablist"><button type="button" role="tab" data-m="view">Plan view</button><button type="button" role="tab" data-m="edit">Edit days</button></div>';
